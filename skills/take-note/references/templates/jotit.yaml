@@ -1,0 +1,5 @@
+# Optional per-project JotIt settings. Place this file at the repository root
+# as `.jotit.yaml`. Without it, project notes go in docs/notes/.
+
+# Folder for project notes, relative to the repository root.
+notes_dir: docs/notes

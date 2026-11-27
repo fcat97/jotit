@@ -1,0 +1,6 @@
+# JotIt user configuration.
+# Location: ~/.config/jotit/config.yaml  (Windows: %APPDATA%\jotit\config.yaml)
+
+# Folder that holds your personal knowledge base. `~` is expanded.
+# Paths with spaces are fine; quote them if you like.
+knowledge_base: ~/notes
