@@ -1,0 +1,11 @@
+{
+  "name": "jotit",
+  "owner": { "name": "fcat97", "url": "https://github.com/fcat97" },
+  "plugins": [
+    {
+      "name": "jotit",
+      "source": "./",
+      "description": "Say \"take note\" and get a human-readable, cross-linked, versioned note in your project or personal knowledge base."
+    }
+  ]
+}

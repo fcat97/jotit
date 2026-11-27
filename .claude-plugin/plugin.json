@@ -1,0 +1,10 @@
+{
+  "name": "jotit",
+  "version": "0.1.0",
+  "description": "JotIt: notes your future teammates can actually understand. Say \"take note\" and get a human-readable, cross-linked, versioned note in your project or personal knowledge base.",
+  "author": { "name": "fcat97", "url": "https://github.com/fcat97" },
+  "homepage": "https://github.com/fcat97/jotit",
+  "repository": "https://github.com/fcat97/jotit",
+  "license": "MIT",
+  "keywords": ["notes", "documentation", "knowledge-base", "decisions", "adr", "obsidian"]
+}
