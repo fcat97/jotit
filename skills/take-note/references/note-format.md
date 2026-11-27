@@ -37,7 +37,7 @@ Templates for every file are in the `templates/` folder:
 | How something works, or what applies today | `topics/<slug>.md` |
 | A choice between options whose *why* will matter later | `decisions/<date>-<slug>.md`, linked from the topic |
 | A small fact, correction or clarification | the topic page only, with no decision record |
-| A term a newcomer won't know | explain inline on first use; add to `glossary.md` when two or more pages use it |
+| A term a newcomer won't know | explain inline on first use and add it to `glossary.md` |
 | A behaviour change tied to a product version | a version marker on the topic page plus a `CHANGELOG.md` entry |
 | Something agreed but not yet backed by a source | the topic's "Agreed, not yet confirmed" section |
 | Something still undecided | the topic's "Open questions" section |
@@ -91,6 +91,7 @@ Template: [templates/topic.md](templates/topic.md).
 - Headings are questions or plain descriptions, never "Misc" or "Notes".
 - Every term is explained on first use or linked to the glossary.
 - `updated:` is today; History has a line for this change.
+- History lines are `YYYY-MM-DD: <change>`, oldest first; Recent decisions lines are `YYYY-MM-DD: [<title>](<path>)`, newest first.
 
 ## Decision records
 
@@ -111,7 +112,8 @@ Template: [templates/decision.md](templates/decision.md).
 - **Reversing a decision** means writing a new record. Its Related section
   links back with "Supersedes:". Add the Superseded line to the old record,
   then update the topic page (its body, its "Why it is this way" list and
-  its History).
+  its History). In the README, mark it *(superseded)* under Recent decisions.
+  For project notes, add a CHANGELOG entry once the new behaviour is built.
 
 **Checklist**
 - Status line in the body matches `status:` in frontmatter.
@@ -186,6 +188,7 @@ Template: [templates/glossary.md](templates/glossary.md).
   otherwise miss.
 - **Dates**: always `YYYY-MM-DD`.
 - No HTML, no emoji headings, no footnotes (inconsistent rendering).
+  Remove every template comment (`<!-- … -->`) from the written note.
 
 **Checklist**
 - No `[[`, no inline hashtags, no other callout types.

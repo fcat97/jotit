@@ -26,6 +26,20 @@ choose the knowledge base, it asks for the folder and offers to create
 
 To call the skill explicitly, use `/jotit:take-note`.
 
+## Let JotIt read its own rules (recommended)
+
+Claude Code installs plugins under `~/.claude/plugins/cache/`, outside your
+project, so the first time JotIt reads its format rules you may be asked for
+permission. To allow it once and for all, add this to `permissions.allow` in
+`~/.claude/settings.json`:
+
+```json
+{ "permissions": { "allow": ["Read(~/.claude/plugins/cache/jotit/**)"] } }
+```
+
+If you skip this, JotIt still works: it falls back to a compact copy of the
+rules built into the skill.
+
 ## Let JotIt reach a knowledge base outside the project
 
 Claude Code normally works inside the folder you started it in. If your

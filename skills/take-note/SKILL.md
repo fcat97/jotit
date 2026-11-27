@@ -18,13 +18,20 @@ You turn what was discussed in this conversation into notes that a human
 **who was not in the session** can fully understand: answer first, terms
 explained, claims sourced, everything cross-linked.
 
-Before drafting anything, read these two references. They are the rules,
-not suggestions:
+Before drafting anything, read these two references. They are the full
+rules:
 
 - [references/note-format.md](references/note-format.md): folder layout, what goes where, page shapes, naming, versioning
 - [references/writing-standard.md](references/writing-standard.md): how to write for a reader with zero context
 
 Templates for every file are in `references/templates/`.
+
+**If you cannot read them** (the agent may not be allowed to read the
+skill's own folder), tell the user once how to allow it. In Claude Code,
+add this to `permissions.allow` in `~/.claude/settings.json`:
+`"Read(~/.claude/plugins/cache/jotit/**)"`. Then carry on using
+[Essentials](#essentials) at the end of this file. It is enough to write
+correct notes.
 
 ## When to use
 
@@ -55,8 +62,9 @@ and note only that.
 
 Suggest one, then let the user confirm or switch:
 
-- **Project notes**: when you are working inside a repository *and* the
-  subject is about that project.
+- **Project notes**: when the subject is about the repository you are
+  working in. Being inside a repository is not enough: general learning
+  done there still belongs in the knowledge base.
 - **Knowledge base**: otherwise (general learning, personal decisions,
   anything not tied to this repository).
 
@@ -75,12 +83,16 @@ unless `.jotit.yaml` at the root sets `notes_dir:`.
 - Paths may contain spaces; always quote them in shell commands.
 - Accept forward or back slashes on Windows.
 
-**First run:** if the config file or the notes folder doesn't exist, ask
-where it should go, then include in the preview:
+**First run:** if the notes folder doesn't exist, ask where it should go,
+then include in the preview:
 
-- the config file (from `references/templates/config.yaml`)
-- the skeleton: `README.md`, `glossary.md`, empty `topics/` and `decisions/`
-- for project notes only, `CHANGELOG.md`
+- the skeleton, built from the templates (or from Essentials): `README.md`,
+  `glossary.md`, empty `topics/` and `decisions/`, and for project notes
+  only `CHANGELOG.md`
+- knowledge base only: `~/.config/jotit/config.yaml` with
+  `knowledge_base: <folder>`, if it doesn't exist yet
+- project notes: use `docs/notes/` by default. Create `.jotit.yaml` only if
+  the user wants a different folder.
 
 If the folder already exists and has content JotIt didn't create, add only
 the missing skeleton files and leave everything else alone, or offer a
@@ -168,7 +180,9 @@ template.
 
 **Reversing a decision.** Write a new decision record. Add the dated
 "Superseded by" line to the old one and change its `status:` (nothing else
-in it). Update the topic page. See "Decision records" in note-format.md.
+in it). Update the topic page, mark the old decision *(superseded)* in the
+README's Recent decisions, and for project notes add a CHANGELOG entry once
+the change is built. See "Decision records" in note-format.md.
 
 **Several subjects at once.** One topic per subject. Put all files in a single
 preview so the user approves them together.
@@ -183,3 +197,77 @@ preview so the user approves them together.
 - Never use `[[wikilinks]]`, inline hashtags, or callouts other than NOTE and WARNING.
 - Never present something agreed in the session as current truth without a source or the user's word.
 - Never create a second page for a subject that already has one.
+
+## Essentials
+
+The minimum rules, for when the references can't be read. The references
+win wherever they say more.
+
+**Folder:** `README.md` (map of topics grouped by reader concern, plus
+Recent decisions), `topics/`, `decisions/`, `glossary.md` (`## Term` headings,
+alphabetical), and `CHANGELOG.md` for project notes only (Keep a Changelog
+style, starting with `## Unreleased`).
+
+**Names:** `topics/<subject-slug>.md` (lowercase, hyphens, no dates);
+`decisions/YYYY-MM-DD-<slug>.md` with today's date, adding `-2` on a clash.
+
+**Topic page:**
+
+```markdown
+---
+type: topic
+updated: YYYY-MM-DD
+tags: [tag-one, tag-two]
+---
+
+# Descriptive title, often the reader's question
+
+Two to four sentences: what it is, who it affects, the key limit.
+
+## How does it work?
+## <Question-shaped heading per rule or edge case>
+## Agreed, not yet confirmed      (omit if empty; never version-marked)
+## Open questions                 (omit if empty)
+## Why it is this way             (links to decision records)
+## Where it lives                 (project notes only: path + what it controls)
+## Sources
+## History
+- YYYY-MM-DD: what changed.
+```
+
+**Decision record:**
+
+```markdown
+---
+type: decision
+status: accepted
+date: YYYY-MM-DD
+tags: [tag]
+---
+
+# The decision as a short sentence
+
+**Status:** Accepted on YYYY-MM-DD.
+
+## Context
+## Options considered
+## Decision
+## Why
+## Consequences
+## Related
+- Topic: [Title](../topics/slug.md)
+```
+
+When a decision is reversed, its text is never rewritten: add one line
+`**Superseded** on YYYY-MM-DD by [New title](YYYY-MM-DD-slug.md).` under
+the Status line and set `status: superseded`.
+
+**Truth:** the body holds only what a source (code, docs, test, URL) or the
+user's explicit word supports. Agreed-but-unbuilt goes under "Agreed, not
+yet confirmed"; undecided goes under "Open questions".
+
+**Formatting:** relative links with `.md` and descriptive text; no
+`[[wikilinks]]`; tags only in frontmatter; only `> [!NOTE]` and
+`> [!WARNING]`; Mermaid for diagrams; dates `YYYY-MM-DD`; no template
+comments left in the written note.
+
