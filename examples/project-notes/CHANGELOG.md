@@ -6,7 +6,7 @@ matters, to the decision behind it.
 
 ## Unreleased
 
-- The household owner will be able to remove a member from a shared list. See [How shared lists stay in sync](topics/shared-lists.md).
+- Nothing yet.
 
 ## v1.1 - 2026-07-08
 

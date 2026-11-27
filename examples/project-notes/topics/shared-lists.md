@@ -78,8 +78,8 @@ every household list. There are no per-list permissions.
 ## Agreed, not yet confirmed
 
 - The household owner will be able to remove a member, which removes their
-  access to all household lists immediately *(unreleased)*. Agreed
-  2026-11-20 in a planning session; not yet built.
+  access to all household lists immediately. Agreed 2026-11-20 in a
+  planning session; not yet built.
 
 ## Why it is this way
 

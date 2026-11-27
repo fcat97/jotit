@@ -40,19 +40,21 @@ wording change can be silently lost. Ticking items off never conflicts.
 
 ## Install
 
-**Claude Code** (2.1.275 or later):
+**Claude Code:**
 
 ```
-/plugin install jotit --marketplace fcat97/jotit
+/plugin marketplace add fcat97/jotit
+/plugin install jotit@jotit
 ```
 
-On older versions: `/plugin marketplace add fcat97/jotit`, then `/plugin install jotit@jotit`.
+On Claude Code 2.1.275 or later you can do it in one step:
+`/plugin install jotit --marketplace fcat97/jotit`.
 Details: [docs/install-claude.md](docs/install-claude.md).
 
 **Codex CLI:** clone this repo and link the skill into `~/.agents/skills/`.
 See [docs/install-codex.md](docs/install-codex.md).
 
-**Gemini CLI:** `gemini extensions install https://github.com/fcat97/jotit`.
+**Gemini CLI** (untested in 0.1.0): `gemini extensions install https://github.com/fcat97/jotit`.
 See [docs/install-gemini.md](docs/install-gemini.md).
 
 ## Use it

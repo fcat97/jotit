@@ -23,7 +23,7 @@ the sentence is wrong.
    decision record.
 7. **Cite the source** of every non-obvious claim: a file path, a URL, an
    issue, or "stated by the user in the session on YYYY-MM-DD".
-8. **Be honest about certainty.** Shipped and verified goes in the body.
+8. **Be honest about certainty.** Shipped and verified, or what the user explicitly stated as fact, goes in the body.
    Agreed but unverified goes under "Agreed, not yet confirmed". Unknown goes
    under "Open questions". Never upgrade a plan into a fact.
 9. **Name the context.** The opening says what product, project or field

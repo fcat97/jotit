@@ -21,7 +21,7 @@ Everything must render correctly in both GitHub and Obsidian with no plugins.
   CHANGELOG.md     project notes only: what changed per product version
 ```
 
-Templates for every file are in [templates/](templates/topic.md):
+Templates for every file are in the `templates/` folder:
 [topic](templates/topic.md), [decision](templates/decision.md),
 [README](templates/readme.md), [glossary](templates/glossary.md),
 [changelog](templates/changelog.md).
@@ -199,16 +199,25 @@ per-version folders.
 - When the user mentions a product version, or one is visible (package
   manifest, latest git tag), use it. Otherwise ask once, or leave the marker
   out.
-- Notes are usually taken **before** a change ships. In that case:
+- *(unreleased)* means **built and confirmed, waiting for the next
+  release** (for example merged code, or the user says it is done). In that case:
   - put the topic marker as *(unreleased)*
   - add the CHANGELOG entry under `## Unreleased`
+- Items under "Agreed, not yet confirmed" **never get a version marker and
+  never go in the CHANGELOG**. They are plans, not changes. When one is
+  confirmed (see Topic pages), move it into the body and only then mark it
+  and add the CHANGELOG entry.
 - Changes that already shipped get *(since vX.Y)* and an entry under that
   version's heading.
 - **Release catch-up.** On any later "take note" in that project, check
   whether a release tag exists that is newer than the newest version heading
   in `CHANGELOG.md`. If so, propose these in the preview:
   - renaming `## Unreleased` to `## <tag> - <tag date>` and starting a new empty `## Unreleased`
-  - replacing *(unreleased)* markers in topics with *(since <tag>)*
+  - replacing *(unreleased)* markers in topics with *(since <tag>)*. For each
+    marked item, ask the user whether it shipped in that tag. Anything
+    that didn't ship stays *(unreleased)* and moves to the new `## Unreleased`
+  - asking about every "Agreed, not yet confirmed" item on touched topics,
+    as for any update
   - adding a "Notes as of <tag>" line to the README's Versions section
   The user can also ask directly ("update the notes for v2.5").
 - **Tag links.** If the repository has a GitHub or GitLab remote, link the
@@ -221,4 +230,5 @@ History section. Recovering old versions is the user's own backup or git.
 
 **Checklist**
 - Every *(unreleased)* marker has a matching `## Unreleased` changelog entry.
+- No version marker or changelog entry for anything under "Agreed, not yet confirmed".
 - No version marker was guessed.

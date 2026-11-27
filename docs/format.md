@@ -64,7 +64,9 @@ they were at that release, and the notes README links to each one. Inside a
 page:
 
 - *(since v1.1)* marks a rule that started in that version.
-- *(unreleased)* marks something agreed for the next release.
+- *(unreleased)* marks a change that is built but not yet in a release.
+  Plans that are only agreed stay under "Agreed, not yet confirmed", with
+  no version marker and no changelog entry.
 
 `CHANGELOG.md` lists what changed in each version and links to the pages that
 explain it. Knowledge-base pages have no versions, just an `updated` date and

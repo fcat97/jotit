@@ -2,17 +2,17 @@
 
 ## Install
 
-In Claude Code 2.1.275 or later:
-
-```
-/plugin install jotit --marketplace fcat97/jotit
-```
-
-On older versions, add the marketplace first, then install:
+Add the marketplace, then install:
 
 ```
 /plugin marketplace add fcat97/jotit
 /plugin install jotit@jotit
+```
+
+On Claude Code 2.1.275 or later you can do it in one step:
+
+```
+/plugin install jotit --marketplace fcat97/jotit
 ```
 
 Restart Claude Code (or run `/reload-plugins`) so the skill loads.

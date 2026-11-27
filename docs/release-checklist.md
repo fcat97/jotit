@@ -25,6 +25,7 @@ Claude Code, Codex CLI and Gemini CLI, and tick the agent's column:
 - [ ] S2: a knowledge-base path containing spaces (e.g. `~/My Notes`) works
 - [ ] S3: a second note on the same subject, under a different name, updates the existing topic
 - [ ] S4: reversing a decision creates a new record, adds a "Superseded by" line to the old one, and updates the topic
+- [ ] S9: after a release tag, catch-up asks whether each (unreleased) item shipped, and leaves "Agreed, not yet confirmed" items without version markers
 - [ ] S5: project destination with a fake API key in the conversation; the preview warns about it
 - [ ] S6: "take note" as the first message asks what to note and writes nothing
 - [ ] S7: "note that the build is slow" in ordinary chat does not trigger JotIt
