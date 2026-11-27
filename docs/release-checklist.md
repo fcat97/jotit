@@ -5,6 +5,8 @@ Run before tagging a release. Record the agent versions you tested in the
 
 **Versions tested:** Claude Code `____` · Codex CLI `____` · Gemini CLI `____`
 
+Last run: 0.1.0 on 2026-11-27 with Claude Code `2.1.332` and Codex CLI `0.172.0`; see `CHANGELOG.md`.
+
 ## Static checks
 
 - [ ] `claude plugin validate .` passes

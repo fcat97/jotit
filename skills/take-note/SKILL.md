@@ -109,6 +109,10 @@ Sort every piece of content using "What goes where" in note-format.md:
 - "Agreed, not yet confirmed"
 - "Open questions"
 
+File names: topics are `topics/<subject-slug>.md`; decisions are
+`decisions/YYYY-MM-DD-<slug>.md` with today's date (never `0001-` style
+numbers). See "Naming" in note-format.md.
+
 Apply the current / agreed / open rule strictly. Something the conversation
 *decided* is not something that *is true* until a source or the user says so.
 
