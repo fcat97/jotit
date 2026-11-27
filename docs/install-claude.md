@@ -45,14 +45,20 @@ existing pages and gives you the text to save yourself.
 
 ## Update
 
+From your shell:
+
+```bash
+claude plugin update jotit@jotit
 ```
-/plugin update jotit@jotit
-```
+
+Or open `/plugin`, go to the **Installed** tab and choose **Update now**.
+To update automatically, turn on auto-update for the `jotit` marketplace in
+the **Marketplaces** tab (it is off by default for third-party marketplaces).
 
 ## Uninstall
 
-```
-/plugin uninstall jotit@jotit
+```bash
+claude plugin uninstall jotit@jotit
 ```
 
 Your notes and `~/.config/jotit/config.yaml` are left untouched.
