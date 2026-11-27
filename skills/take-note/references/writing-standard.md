@@ -26,8 +26,17 @@ the sentence is wrong.
 8. **Be honest about certainty.** Shipped and verified goes in the body.
    Agreed but unverified goes under "Agreed, not yet confirmed". Unknown goes
    under "Open questions". Never upgrade a plan into a fact.
-9. **Don't pad.** No "This document describes…", no summaries of the
-   summary, no restating the heading.
+9. **Name the context.** The opening says what product, project or field
+   this is about ("Pantry is a grocery-list app that…"). Readers often arrive
+   from a link or a search, not from the index.
+10. **Flag planned changes where they bite.** When an agreed-but-unbuilt
+    change would alter a rule described in the body, add a short NOTE next to
+    that rule pointing to "Agreed, not yet confirmed".
+11. **Close the obvious follow-up questions.** After writing a rule, ask what
+    a reader's next question would be ("what happens to the other edit?",
+    "how do I tell which version they're on?") and answer it in a sentence.
+12. **Don't pad.** No "This document describes…", no summaries of the
+    summary, no restating the heading.
 
 ## Before and after
 
