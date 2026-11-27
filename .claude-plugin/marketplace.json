@@ -1,6 +1,12 @@
 {
   "name": "jotit",
-  "owner": { "name": "fcat97", "url": "https://github.com/fcat97" },
+  "owner": {
+    "name": "fcat97",
+    "url": "https://github.com/fcat97"
+  },
+  "metadata": {
+    "description": "JotIt: human-readable, cross-linked, versioned notes from your AI sessions."
+  },
   "plugins": [
     {
       "name": "jotit",
